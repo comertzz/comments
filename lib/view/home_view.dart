@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_application_1/components/bars/apple_search_bar.dart';
 import 'package:flutter_application_1/components/cards/apple_comment_card.dart';
-import 'package:flutter_application_1/view/add_car_view.dart';
 import 'package:flutter_application_1/view/comment_detail_view.dart';
 import 'package:flutter_application_1/viewmodel/home_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,19 +43,6 @@ class _HomeViewState extends ConsumerState<HomeView> {
           slivers: [
             CupertinoSliverNavigationBar(
               largeTitle: Text('Home'),
-              trailing: CupertinoButton(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    CupertinoPageRoute(builder: (context) => AddCarView()),
-                  );
-                },
-                child: const Icon(CupertinoIcons.add, size: 22),
-              ),
             ),
             CupertinoSliverRefreshControl(
               onRefresh: () async =>
@@ -117,26 +103,6 @@ class _HomeViewState extends ConsumerState<HomeView> {
                       },
                     );
                   }, childCount: data.filteredComments.length),
-                  /*delegate: SliverChildListDelegate([
-                    MyCustomUiLibrary(
-                      title: "Cars List",
-                      items: ref.watch(carNamesProvider),
-                      onTap: (item) {
-                        final selectedCar = ref.read(carByNameProvider(item));
-                        if (selectedCar == null) {
-                          return;
-                        }
-
-                        Navigator.push(
-                          context,
-                          CupertinoPageRoute(
-                            builder: (context) =>
-                                CarDetailView(car: selectedCar),
-                          ),
-                        );
-                      },
-                    ),
-                  ]),*/
                 );
               },
             ),
