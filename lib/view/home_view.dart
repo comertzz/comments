@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_application_1/components/bars/apple_search_bar.dart';
 import 'package:flutter_application_1/components/cards/apple_comment_card.dart';
+import 'package:flutter_application_1/view/add_car_view.dart';
 import 'package:flutter_application_1/view/comment_detail_view.dart';
 import 'package:flutter_application_1/viewmodel/home_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:my_custom_ui_library/my_custom_ui_library.dart';
 import 'package:logger/logger.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -42,10 +42,25 @@ class _HomeViewState extends ConsumerState<HomeView> {
             parent: AlwaysScrollableScrollPhysics(),
           ),
           slivers: [
-            const CupertinoSliverNavigationBar(largeTitle: Text('Home')),
+            CupertinoSliverNavigationBar(
+              largeTitle: Text('Home'),
+              trailing: CupertinoButton(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    CupertinoPageRoute(builder: (context) => AddCarView()),
+                  );
+                },
+                child: const Icon(CupertinoIcons.add, size: 22),
+              ),
+            ),
             CupertinoSliverRefreshControl(
               onRefresh: () async =>
-                  await ref.refresh(homeViewModelViewModel.future),
+                  await ref.read(homeViewModelViewModel.notifier).silentRefresh(),
             ),
             SliverToBoxAdapter(
               child: AppleSearchBar(
@@ -54,6 +69,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
               ),
             ),
             homeState.when(
+              skipLoadingOnRefresh: true,
               error: (Object error, StackTrace stackTrace) {
                 Logger().e("error");
                 return const SliverFillRemaining(
@@ -83,7 +99,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
               ),
               data: (HomeUiState data) {
                 return SliverList(
-                  /* delegate: SliverChildBuilderDelegate((context, index) {
+                  delegate: SliverChildBuilderDelegate((context, index) {
                     final comment = data.filteredComments[index];
                     return AppleCommentCard(
                       commentId: comment.id,
@@ -100,10 +116,27 @@ class _HomeViewState extends ConsumerState<HomeView> {
                         );
                       },
                     );
-                  }, childCount: data.filteredComments.length),*/
-                  delegate: SliverChildListDelegate([
-                    MyCustomUiLibrary(title: 'Car List'),
-                  ]),
+                  }, childCount: data.filteredComments.length),
+                  /*delegate: SliverChildListDelegate([
+                    MyCustomUiLibrary(
+                      title: "Cars List",
+                      items: ref.watch(carNamesProvider),
+                      onTap: (item) {
+                        final selectedCar = ref.read(carByNameProvider(item));
+                        if (selectedCar == null) {
+                          return;
+                        }
+
+                        Navigator.push(
+                          context,
+                          CupertinoPageRoute(
+                            builder: (context) =>
+                                CarDetailView(car: selectedCar),
+                          ),
+                        );
+                      },
+                    ),
+                  ]),*/
                 );
               },
             ),

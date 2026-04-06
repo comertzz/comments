@@ -33,7 +33,7 @@ final class HomeViewModelProvider
   HomeViewModel create() => HomeViewModel();
 }
 
-String _$homeViewModelHash() => r'1efabccc37176b70641b137d7139ddfc94176b5a';
+String _$homeViewModelHash() => r'366fa7234d511913e249f845411cfd81a6585256';
 
 abstract class _$HomeViewModel extends $AsyncNotifier<HomeUiState> {
   FutureOr<HomeUiState> build();

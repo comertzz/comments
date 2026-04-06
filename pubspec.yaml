@@ -13,6 +13,7 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^1.0.8
+  intl: ^0.20.2
   flutter_riverpod: ^3.3.1
   riverpod_annotation: ^4.0.2
   dio: ^5.9.2
@@ -20,6 +21,9 @@ dependencies:
   skeletonizer: ^2.1.3
   my_custom_ui_library:
     path: ./my_custom_ui_library
+  fl_chart: ^1.2.0
+  dio_cache_interceptor: ^4.0.6
+  fresh_dio: ^0.6.0
 
 dev_dependencies:
   flutter_test:

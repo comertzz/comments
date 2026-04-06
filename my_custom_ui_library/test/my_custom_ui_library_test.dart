@@ -10,7 +10,13 @@ void main() {
     await tester.pumpWidget(
       CupertinoApp(
         home: CupertinoPageScaffold(
-          child: MyCustomUiLibrary(title: "Car List"),
+          child: MyCustomUiLibrary(
+            title: "Car List",
+            items: ["Toyota", "Audi", "Mercedes", "BMW"],
+            onTap: (item) {
+              print(item);
+            },
+          ),
         ),
       ),
     );
