@@ -41,12 +41,11 @@ class _HomeViewState extends ConsumerState<HomeView> {
             parent: AlwaysScrollableScrollPhysics(),
           ),
           slivers: [
-            CupertinoSliverNavigationBar(
-              largeTitle: Text('Home'),
-            ),
+            CupertinoSliverNavigationBar(largeTitle: Text('Home')),
             CupertinoSliverRefreshControl(
-              onRefresh: () async =>
-                  await ref.read(homeViewModelViewModel.notifier).silentRefresh(),
+              onRefresh: () async => await ref
+                  .read(homeViewModelViewModel.notifier)
+                  .silentRefresh(),
             ),
             SliverToBoxAdapter(
               child: AppleSearchBar(

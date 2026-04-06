@@ -143,6 +143,16 @@ class HomeViewModel extends _$HomeViewModel {
     }
   }
 
+  Future<void> fetchComments() async {
+    state = const AsyncLoading<HomeUiState>();
+    try {
+      final freshData = await _fetchComments();
+      state = AsyncData(freshData);
+    } catch (e) {
+      state = AsyncError(e, StackTrace.current);
+    }
+  }
+
   void setQuery(String value) {
     state = state.whenData((s) => s.copyWith(query: value));
   }
